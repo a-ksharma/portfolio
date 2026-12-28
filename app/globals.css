@@ -1,33 +1,139 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-heading), system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a; /* Slate 900 */
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-subtle: #f7f9fa;
+  --text: #16202a;
+  --muted: #56636f;
+  --rule: #d9dee3;
+  --border-ui: #8895a2;
+  --accent: #0b6e69;
+  --accent-hover: #085551;
+  --accent-fg: #ffffff;
+  --selection-bg: rgba(11, 110, 105, 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --bg: #0e141b;
+    --bg-subtle: #151d26;
+    --text: #e6edf3;
+    --muted: #98a6b3;
+    --rule: #25303c;
+    --border-ui: #5e6d7d;
+    --accent: #2ba8a1;
+    --accent-hover: #3dc0b9;
+    --accent-fg: #081615;
+    --selection-bg: rgba(43, 168, 161, 0.24);
+  }
+}
+
+.light {
+  color-scheme: light;
 }
 
 .dark {
-  --background: #030712; /* Gray 950 */
-  --foreground: #f3f4f6; /* Gray 100 */
+  color-scheme: dark;
+  --bg: #0e141b;
+  --bg-subtle: #151d26;
+  --text: #e6edf3;
+  --muted: #98a6b3;
+  --rule: #25303c;
+  --border-ui: #5e6d7d;
+  --accent: #2ba8a1;
+  --accent-hover: #3dc0b9;
+  --accent-fg: #081615;
+  --selection-bg: rgba(43, 168, 161, 0.24);
 }
 
-@theme {
-  --font-sans: var(--font-sans), system-ui, sans-serif;
-  --font-mono: var(--font-mono), monospace;
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-ui) var(--bg-subtle);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  transition-property: color, background-color, border-color;
-  transition-duration: 300ms;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  text-align: start;
+  overflow-wrap: break-word;
 }
 
-/* Custom Selection Highlight */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background-color: rgba(139, 92, 246, 0.2); /* violet/20 */
+  background-color: var(--selection-bg);
   color: inherit;
 }
 
-.dark ::selection {
-  background-color: rgba(6, 182, 212, 0.25); /* cyan/25 */
+:where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.875rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-ui);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skip-link {
+    transition: transform 0.15s ease-out;
+  }
+}
+
+.prose-measure {
+  max-width: 65ch;
+}
+
+@media (forced-colors: active) {
+  :where(a, button, summary, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
 }
