@@ -1,39 +1,50 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk, Source_Sans_3 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/sections/footer";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { siteConfig } from "@/content/site";
 
-const spaceGrotesk = Space_Grotesk({
+const schibstedGrotesk = Schibsted_Grotesk({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["600", "700"],
+  variable: "--font-heading",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["400", "600"],
+  variable: "--font-body",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
 
 export const metadata: Metadata = {
-  title: "Ayush Kumar Sharma | AI/ML Engineer",
-  description: "Portfolio of Ayush Kumar Sharma, AI/ML Engineer designing high-throughput agentic workflows, low-latency MCP servers, and robust machine learning pipelines.",
-  metadataBase: new URL("https://github.com/a-ksharma"),
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.siteName}`,
+  },
+  description: siteConfig.description,
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    url: "https://github.com/a-ksharma",
-    title: "Ayush Kumar Sharma | AI/ML Engineer",
-    description: "AI/ML Engineer designing high-throughput agentic workflows, low-latency MCP servers, and robust machine learning pipelines.",
-    siteName: "Ayush Kumar Sharma Portfolio",
+    locale: siteConfig.locale,
+    url: siteConfig.siteUrl,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    siteName: siteConfig.siteName,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ayush Kumar Sharma | AI/ML Engineer",
-    description: "AI/ML Engineer designing high-throughput agentic workflows, low-latency MCP servers, and robust machine learning pipelines.",
-  }
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({
@@ -42,14 +53,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50 min-h-screen flex flex-col transition-colors duration-300 antialiased font-sans scroll-smooth">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <Navbar />
-          <main className="flex-grow">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${schibstedGrotesk.variable} ${sourceSans3.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col antialiased">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
             {children}
           </main>
           <Footer />
+          {siteConfig.analyticsEnabled && <Analytics />}
         </ThemeProvider>
       </body>
     </html>

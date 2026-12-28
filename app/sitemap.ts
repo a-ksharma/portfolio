@@ -1,13 +1,26 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://github.com/a-ksharma"; // Placeholder, can be modified once custom domain is mapped
+  const lastModified = new Date();
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: siteConfig.siteUrl,
+      lastModified,
       changeFrequency: "monthly",
-      priority: 1.0,
+      priority: 1,
+    },
+    {
+      url: `${siteConfig.siteUrl}/privacy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteConfig.siteUrl}/terms`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
   ];
 }
